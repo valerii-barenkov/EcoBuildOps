@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="margin:12px 0;">
+  <a class="btn" href="{{ url_for('waste_new') }}">+ Новая запись отхода</a>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th><th>Дата</th><th>Проект</th><th>Площадка</th>
+    <th>Описание</th><th>AI-категория</th><th>Кол-во</th><th></th>
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.created_at }}</td>
+    <td>{{ r.project_name }}</td>
+    <td>{{ r.site }}</td>
+    <td>{{ r.description }}</td>
+    <td>{{ r.ai_category }}</td>
+    <td>{{ r.quantity }} {{ r.unit }}</td>
+    <td><a class="btn2" href="{{ url_for('waste_delete', waste_id=r.id) }}">Удалить</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

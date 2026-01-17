@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Новая запись отхода</h3>
+
+<form method="post" action="{{ url_for('waste_create') }}">
+  <div class="row">
+    <div>
+      <label>Проект</label>
+      <input name="project_name" placeholder="Напр.: ЖК Северный" />
+    </div>
+    <div>
+      <label>Площадка/участок</label>
+      <input name="site" placeholder="Напр.: Участок №2" />
+    </div>
+  </div>
+
+  <label>Описание отхода</label>
+  <textarea name="description" rows="4" placeholder="Напр.: остатки бетона и кирпича после демонтажа"></textarea>
+
+  <div class="row">
+    <div>
+      <label>Количество</label>
+      <input name="quantity" value="0" />
+    </div>
+    <div>
+      <label>Ед.</label>
+      <select name="unit">
+        <option value="kg">kg</option>
+        <option value="t">t</option>
+        <option value="m3">m3</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn" type="submit">Сохранить</button>
+  <a class="btn2" href="{{ url_for('waste_list') }}">Отмена</a>
+</form>
+{% endblock %}

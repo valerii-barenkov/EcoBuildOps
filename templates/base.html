@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>EcoBuild Ops</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Arial; margin: 24px; }
+    nav a { margin-right: 12px; }
+    .msg { padding: 10px 12px; border-radius: 10px; margin: 10px 0; }
+    .ok { background: #eef9ee; }
+    .error { background: #fdeeee; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    th { background: #f6f6f6; }
+    input, textarea, select { width: 100%; padding: 8px; margin: 6px 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn { display: inline-block; padding: 8px 12px; border-radius: 10px; background: #111; color: #fff; text-decoration: none; border: 0; }
+    .btn2 { display: inline-block; padding: 8px 12px; border-radius: 10px; background: #eee; color: #111; text-decoration: none; border: 0; }
+    .mini { font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+  <h2>EcoBuild Ops</h2>
+  <nav>
+    <a href="{{ url_for('index') }}">Главная</a>
+    <a href="{{ url_for('waste_list') }}">Отходы</a>
+    <a href="{{ url_for('request_list') }}">Заявки</a>
+    <a href="{{ url_for('act_list') }}">Акты</a>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="msg {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

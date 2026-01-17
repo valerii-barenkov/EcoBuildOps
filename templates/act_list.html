@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Акты вывоза</h3>
+
+<h4>Создать акт (только для APPROVED)</h4>
+<form method="post" action="{{ url_for('act_create') }}">
+  <label>Заявка</label>
+  <select name="request_id">
+    {% for r in approved %}
+      <option value="{{ r.id }}">#{{ r.id }} — {{ r.project_name }} / {{ r.site }} ({{ r.planned_date }})</option>
+    {% endfor %}
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Перевозчик</label>
+      <input name="carrier" placeholder="ООО Перевозчик" />
+    </div>
+    <div>
+      <label>Госномер ТС</label>
+      <input name="vehicle_plate" placeholder="А123ВС 96" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Фактическая дата (YYYY-MM-DD)</label>
+      <input name="actual_date" placeholder="2026-01-10" />
+    </div>
+    <div>
+      <label>Номер документа</label>
+      <input name="doc_number" placeholder="ACT-0001" />
+    </div>
+  </div>
+
+  <button class="btn" type="submit">Создать акт</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th><th>Дата</th><th>Заявка</th><th>Проект</th><th>Площадка</th>
+    <th>Перевозчик</th><th>ТС</th><th>Факт дата</th><th>Док №</th>
+  </tr>
+  {% for a in rows %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td>{{ a.created_at }}</td>
+    <td>#{{ a.request_id }} ({{ a.status }})</td>
+    <td>{{ a.project_name }}</td>
+    <td>{{ a.site }}</td>
+    <td>{{ a.carrier }}</td>
+    <td>{{ a.vehicle_plate }}</td>
+    <td>{{ a.actual_date }}</td>
+    <td>{{ a.doc_number }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

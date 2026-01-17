@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Новая заявка на вывоз</h3>
+
+<form method="post" action="{{ url_for('request_create') }}">
+  <div class="row">
+    <div>
+      <label>Проект</label>
+      <input name="project_name" placeholder="Напр.: ЖК Северный" />
+    </div>
+    <div>
+      <label>Площадка</label>
+      <input name="site" placeholder="Участок №2" />
+    </div>
+  </div>
+
+  <label>Плановая дата вывоза (YYYY-MM-DD)</label>
+  <input name="planned_date" placeholder="2026-01-10" />
+
+  <label>Комментарий</label>
+  <textarea name="comment" rows="3" placeholder="Напр.: согласовать вывоз контейнером"></textarea>
+
+  <label>Выбери отходы для заявки</label>
+  <div style="border:1px solid #ddd; padding:10px; border-radius:10px;">
+    {% for w in wastes %}
+      <div>
+        <label>
+          <input type="checkbox" name="waste_ids" value="{{ w.id }}">
+          #{{ w.id }} — {{ w.ai_category }} — {{ w.description }}
+        </label>
+      </div>
+    {% endfor %}
+    {% if wastes|length == 0 %}
+      <div class="mini">Сначала создай хотя бы одну запись отхода.</div>
+    {% endif %}
+  </div>
+
+  <div style="margin-top:12px;">
+    <button class="btn" type="submit">Создать заявку</button>
+    <a class="btn2" href="{{ url_for('request_list') }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}
