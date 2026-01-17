@@ -25,3 +25,8 @@ data/*.sqlite3
 
 # Optional: local env files
 .env
+
+# Local tooling
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
